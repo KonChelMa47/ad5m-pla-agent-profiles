@@ -1,0 +1,21 @@
+{
+  "type": "machine",
+  "name": "AD5M Agent PLA 0.4 nozzle",
+  "inherits": "Flashforge Adventurer 5M 0.4 Nozzle",
+  "from": "User",
+  "instantiation": "true",
+  "version": "2.2.0.0",
+  "nozzle_diameter": [
+    "0.4"
+  ],
+  "printer_variant": "0.4",
+  "machine_start_gcode": "; AD5M_AGENT_HIGH_PARK_V1 nozzle=0.4\n; Stock AD5M firmware must perform homing/preparation before this file.\nM104 S150\nM190 S[bed_temperature_initial_layer_single]\nG90\nM83\nG1 Z10 F1200\nG1 X-108 Y-108 F6000\nM109 S180\nG1 E-1.0 F1200\nM109 S[nozzle_temperature_initial_layer]\nG1 Z0.2 F600\n; Restore 1 mm retract while moving, never stationary positive extrusion\nG1 X-88 E1.65250 F600\nG1 X-28 E1.95750 F1200\nG1 Y-107 F1200\nG1 X-108 E2.61000 F1200\nG1 Y-28 E2.56500 F1200\nG1 X-107 F1200\nG1 Y-105 E2.52000 F1200\n; Dry wipe then leave the purge track\nG1 Y-85 F1800\nG1 X-105 Y-83 F1800\nG1 Z0.65 F600\nG92 E0",
+  "gcode_flavor": "klipper",
+  "use_relative_e_distances": "1",
+  "default_print_profile": "AD5M Agent steady 0.4",
+  "default_filament_profile": [
+    "AD5M Agent PLA 0.4"
+  ],
+  "printer_settings_id": "AD5M Agent PLA 0.4 nozzle",
+  "printer_notes": "Stock AD5M only. High-park startup requires firmware homing. See repository validation status."
+}
